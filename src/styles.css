@@ -1,0 +1,120 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-tvk-red: var(--tvk-red);
+  --color-tvk-red-dark: var(--tvk-red-dark);
+  --color-tvk-yellow: var(--tvk-yellow);
+  --color-tvk-yellow-dark: var(--tvk-yellow-dark);
+  --color-tvk-ink: var(--tvk-ink);
+  --font-display: "Libre Baskerville", "Georgia", serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* TVK brand */
+  --tvk-red: oklch(0.58 0.22 27);
+  --tvk-red-dark: oklch(0.45 0.21 27);
+  --tvk-yellow: oklch(0.88 0.18 92);
+  --tvk-yellow-dark: oklch(0.78 0.18 80);
+  --tvk-ink: oklch(0.18 0.02 27);
+
+  --background: oklch(0.995 0.003 80);
+  --foreground: oklch(0.18 0.02 27);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 27);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 27);
+  --primary: var(--tvk-red);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: var(--tvk-yellow);
+  --secondary-foreground: oklch(0.2 0.05 30);
+  --muted: oklch(0.96 0.01 80);
+  --muted-foreground: oklch(0.45 0.02 30);
+  --accent: var(--tvk-yellow);
+  --accent-foreground: oklch(0.2 0.05 30);
+  --destructive: oklch(0.55 0.24 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.015 60);
+  --input: oklch(0.92 0.012 60);
+  --ring: var(--tvk-red);
+
+  --gradient-hero: linear-gradient(135deg, var(--tvk-red) 0%, var(--tvk-red-dark) 50%, oklch(0.25 0.1 27) 100%);
+  --gradient-victory: linear-gradient(90deg, var(--tvk-red) 0%, var(--tvk-yellow) 100%);
+  --shadow-bold: 0 20px 60px -20px oklch(0.45 0.21 27 / 0.45);
+  --shadow-card: 0 8px 30px -10px oklch(0.18 0.02 27 / 0.15);
+}
+
+.dark {
+  --background: oklch(0.15 0.02 27);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.2 0.02 27);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.2 0.02 27);
+  --popover-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.25 0.02 27);
+  --muted-foreground: oklch(0.7 0.02 60);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-victory { background: var(--gradient-victory); }
+  .text-gradient-victory {
+    background: var(--gradient-victory);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-bold { box-shadow: var(--shadow-bold); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .stripe-divider {
+    height: 6px;
+    background: linear-gradient(90deg,
+      var(--tvk-red) 0%, var(--tvk-red) 50%,
+      var(--tvk-yellow) 50%, var(--tvk-yellow) 100%);
+  }
+}
